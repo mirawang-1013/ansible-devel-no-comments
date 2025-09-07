@@ -1,0 +1,91 @@
+                                         
+
+                          
+
+                                                                                            
+
+
+
+
+
+from __future__ import annotations
+
+
+
+from ansible.plugins.cache import BaseCacheModule
+
+
+
+DOCUMENTATION = """
+    cache: none
+    short_description: write-only cache (no cache)
+    description:
+        - No caching at all
+    version_added: historical
+    author: core team (@ansible-core)
+"""
+
+
+
+
+
+class CacheModule(BaseCacheModule):
+
+    def __init__(self, *args, **kwargs):
+
+        self.empty = {}
+
+
+
+    def get(self, key):
+
+        return self.empty.get(key)
+
+
+
+    def set(self, key, value):
+
+        return value
+
+
+
+    def keys(self):
+
+        return self.empty.keys()
+
+
+
+    def contains(self, key):
+
+        return key in self.empty
+
+
+
+    def delete(self, key):
+
+        del self.emtpy[key]
+
+
+
+    def flush(self):
+
+        self.empty = {}
+
+
+
+    def copy(self):
+
+        return self.empty.copy()
+
+
+
+    def __getstate__(self):
+
+        return self.copy()
+
+
+
+    def __setstate__(self, data):
+
+        self.empty = data
+

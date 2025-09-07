@@ -1,0 +1,48 @@
+                 
+
+                                                                                            
+
+
+
+from __future__ import annotations
+
+
+
+DOCUMENTATION = """
+module: check_mode_attribute_3
+short_description: Test for check mode attribute 3
+description: Test for check mode attribute 3.
+author:
+  - Ansible Core Team
+extends_documentation_fragment:
+  - ansible.builtin.action_common_attributes
+attributes:
+  check_mode:
+    # doc says no support, code says some
+    support: none
+  diff_mode:
+    support: none
+  platform:
+    platforms: all
+"""
+
+
+
+EXAMPLES = """#"""
+
+RETURN = """"""
+
+
+
+from ansible.module_utils.basic import AnsibleModule
+
+
+
+
+
+if __name__ == '__main__':
+
+    module = AnsibleModule(argument_spec=dict(), supports_check_mode=True)
+
+    module.exit_json()
+

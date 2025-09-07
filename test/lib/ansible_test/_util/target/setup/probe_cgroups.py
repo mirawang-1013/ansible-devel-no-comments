@@ -1,0 +1,62 @@
+
+
+
+
+from __future__ import annotations
+
+
+
+import json
+
+import os
+
+import sys
+
+
+
+
+
+def main():                    
+
+    
+
+    probe_dir = sys.argv[1]
+
+    paths = sys.argv[2:]
+
+    results = {}
+
+
+
+    for path in paths:
+
+        probe_path = os.path.join(path, probe_dir)
+
+
+
+        try:
+
+            os.mkdir(probe_path)
+
+            os.rmdir(probe_path)
+
+        except Exception as ex:                                
+
+            results[path] = str(ex)
+
+        else:
+
+            results[path] = None
+
+
+
+    print(json.dumps(results, sort_keys=True))
+
+
+
+
+
+if __name__ == '__main__':
+
+    main()
+

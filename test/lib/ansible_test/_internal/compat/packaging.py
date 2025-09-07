@@ -1,0 +1,38 @@
+
+
+
+
+from __future__ import annotations
+
+
+
+import typing as t
+
+
+
+try:
+
+    from packaging import (
+
+        specifiers,
+
+        version,
+
+    )
+
+
+
+    SpecifierSet: t.Optional[t.Type[specifiers.SpecifierSet]] = specifiers.SpecifierSet
+
+    Version: t.Optional[t.Type[version.Version]] = version.Version
+
+    PACKAGING_IMPORT_ERROR = None
+
+except ImportError as ex:
+
+    SpecifierSet = None                                
+
+    Version = None                                
+
+    PACKAGING_IMPORT_ERROR = ex
+
